@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description: "Page for creating notes",
   openGraph: {
     type: "website",
-    url: "http://localhost:3000/notes/action/create",
+    url: "https://08-zustand-fawn-eight.vercel.app/notes/action/create",
     title: "Create Note",
     description: "page for creating notes",
     images: [
