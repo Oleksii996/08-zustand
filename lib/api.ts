@@ -1,5 +1,5 @@
 import axios from "axios";
-import type { NewNote, Note } from "../types/note";
+import type { NewNote, Note, NoteTag } from "../types/note";
 interface AxiosNotesResponse {
   notes: Note[];
   totalPages: number;
@@ -19,8 +19,7 @@ export const fetchNotes = async (query: string, page: number, tag?: string): Pro
       page,
       perPage: ITEMS_PER_PAGE,
       ...(query.trim() ? { search: query } : {}),
-      //Параметр рядка запиту tag=all не повинен іти на бекенд.
-      ...(tag && tag !== "all" ? { tag } : {}),
+      tag: tag === "all" || !tag ? undefined : tag,
     },
   });
   return response.data;
