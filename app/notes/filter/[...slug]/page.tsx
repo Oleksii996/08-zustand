@@ -5,7 +5,7 @@ import { Metadata } from "next";
 interface NotesPageProps {
   params: Promise<{ slug: string[] }>;
 }
-export async function generateMetaData({ params }: NotesPageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: NotesPageProps): Promise<Metadata> {
   const { slug } = await params;
   const tag = slug?.[0] ?? "all";
   return {

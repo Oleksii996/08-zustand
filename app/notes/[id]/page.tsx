@@ -1,12 +1,11 @@
 import { fetchNoteById } from "@/lib/api";
 import { dehydrate, HydrationBoundary, QueryClient } from "@tanstack/react-query";
-import NoteDetailsClient from "./NoteDetails.client";
+import NotePreviewClient from "./NotePreview.client";
 
 interface SingleNoteProps {
   params: Promise<{ id: string }>;
 }
-
-export default async function NoteDetails({ params }: SingleNoteProps) {
+export default async function NotePreview({ params }: SingleNoteProps) {
   const queryClient = new QueryClient();
   const { id } = await params;
   await queryClient.prefetchQuery({
@@ -15,7 +14,7 @@ export default async function NoteDetails({ params }: SingleNoteProps) {
   });
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
-      <NoteDetailsClient />
+      <NotePreviewClient />
     </HydrationBoundary>
   );
 }
